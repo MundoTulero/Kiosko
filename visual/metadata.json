@@ -1,0 +1,5 @@
+{
+  "name": "BeTracking",
+  "description": "Un panel integral para gestionar tiempos de conexión de usuarios, asignación de roles y análisis de campañas.",
+  "requestFramePermissions": []
+}

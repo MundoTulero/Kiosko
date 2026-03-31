@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BeTracking - Documentación de Arquitectura</title>
+    <!-- Bootstrap CSS (Local o CDN) -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        :root {
+            --primary-color: #0d6efd;
+            --secondary-color: #6c757d;
+            --success-color: #198754;
+            --info-color: #0dcaf0;
+            --warning-color: #ffc107;
+            --danger-color: #dc3545;
+            --light-bg: #f8f9fa;
+            --dark-text: #212529;
+        }
+        
+        body {
+            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+            background-color: var(--light-bg);
+            color: var(--dark-text);
+        }
+
+        .header-section {
+            background: linear-gradient(135deg, #004e92 0%, #000428 100%);
+            color: white;
+            padding: 4rem 0;
+            margin-bottom: 3rem;
+            border-bottom: 5px solid var(--warning-color);
+        }
+
+        .section-card {
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+            margin-bottom: 2rem;
+            padding: 2rem;
+            transition: transform 0.2s;
+        }
+
+        .section-card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 15px rgba(0,0,0,0.1);
+        }
+
+        .tech-badge {
+            font-size: 0.9rem;
+            padding: 0.5em 1em;
+            margin: 0.2em;
+            border-radius: 20px;
+            font-weight: 500;
+        }
+
+        /* CSS-Based Architecture Diagram */
+        .arch-diagram {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 2rem;
+            padding: 2rem;
+            background: #e9ecef;
+            border-radius: 12px;
+            margin: 2rem 0;
+        }
+
+        .arch-box {
+            background: white;
+            border: 2px solid #dee2e6;
+            border-radius: 8px;
+            padding: 1.5rem;
+            width: 280px;
+            text-align: center;
+            position: relative;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+        }
+
+        .arch-box h4 {
+            font-size: 1.1rem;
+            margin-bottom: 1rem;
+            color: var(--primary-color);
+            border-bottom: 2px solid #eee;
+            padding-bottom: 0.5rem;
+        }
+
+        .arch-box.client { border-top: 4px solid var(--info-color); }
+        .arch-box.server { border-top: 4px solid var(--success-color); }
+        .arch-box.db { border-top: 4px solid var(--warning-color); }
+
+        .arrow-down {
+            display: block;
+            margin: 1rem auto;
+            color: #adb5bd;
+            font-size: 1.5rem;
+        }
+        
+        .connection-line {
+            border-left: 2px dashed #adb5bd;
+            height: 30px;
+            margin: 0 auto;
+            width: 0;
+        }
+
+        /* Mermaid container fallback style */
+        .mermaid {
+            background: white;
+            padding: 1rem;
+            border-radius: 8px;
+            overflow-x: auto;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header -->
+    <header class="header-section text-center">
+        <div class="container">
+            <h1 class="display-3 fw-bold mb-3">Arquitectura BeTracking</h1>
+            <p class="lead mb-4">Plataforma de Control de Kioscos y Monitoreo de Sesiones</p>
+            <div class="d-flex justify-content-center gap-3">
+                <span class="badge bg-warning text-dark fs-6"><i class="fas fa-server"></i> Node.js (Express)</span>
+                <span class="badge bg-info text-dark fs-6"><i class="fab fa-react"></i> React 19</span>
+                <span class="badge bg-primary fs-6"><i class="fab fa-windows"></i> .NET 8 (WPF)</span>
+            </div>
+        </div>
+    </header>
+
+    <div class="container">
+
+        <!-- Stack Tecnológico (Clarificación Node/Nest) -->
+        <section id="technology">
+            <div class="section-card border-start border-5 border-success">
+                <h2 class="text-success mb-4"><i class="fas fa-layer-group"></i> Stack Tecnológico</h2>
+                <p class="lead">
+                    El sistema está construido sobre una arquitectura moderna y modular. 
+                    <strong>Nota Importante:</strong> El backend utiliza <strong>Node.js con Express</strong> puro, 
+                    NO utiliza NestJS. Esto permite un desarrollo más ligero y flexible para el manejo de WebSockets en tiempo real.
+                </p>
+                
+                <div class="row mt-4 g-4">
+                    <!-- Backend -->
+                    <div class="col-md-4">
+                        <div class="p-3 border rounded bg-light h-100">
+                            <h5 class="text-success"><i class="fab fa-node-js"></i> Backend Server</h5>
+                            <ul class="list-unstyled mt-3">
+                                <li class="mb-2"><i class="fas fa-check text-success me-2"></i> <strong>Runtime:</strong> Node.js (v20+)</li>
+                                <li class="mb-2"><i class="fas fa-check text-success me-2"></i> <strong>Framework:</strong> Express.js (API REST)</li>
+                                <li class="mb-2"><i class="fas fa-check text-success me-2"></i> <strong>Real-time:</strong> Socket.IO (WebSockets)</li>
+                                <li class="mb-2"><i class="fas fa-check text-success me-2"></i> <strong>Seguridad:</strong> Argon2 (Hashing)</li>
+                                <li class="mb-2"><i class="fas fa-check text-success me-2"></i> <strong>DB Driver:</strong> MySQL2 (Pool de conexiones)</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <!-- Frontend -->
+                    <div class="col-md-4">
+                        <div class="p-3 border rounded bg-light h-100">
+                            <h5 class="text-primary"><i class="fab fa-react"></i> Frontend Portal</h5>
+                            <ul class="list-unstyled mt-3">
+                                <li class="mb-2"><i class="fas fa-check text-primary me-2"></i> <strong>Framework:</strong> React 19</li>
+                                <li class="mb-2"><i class="fas fa-check text-primary me-2"></i> <strong>Build Tool:</strong> Vite (Rápido y ligero)</li>
+                                <li class="mb-2"><i class="fas fa-check text-primary me-2"></i> <strong>Lenguaje:</strong> TypeScript</li>
+                                <li class="mb-2"><i class="fas fa-check text-primary me-2"></i> <strong>UI:</strong> Bootstrap 5 + CSS Custom</li>
+                                <li class="mb-2"><i class="fas fa-check text-primary me-2"></i> <strong>Gráficos:</strong> Recharts</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <!-- Cliente Desktop -->
+                    <div class="col-md-4">
+                        <div class="p-3 border rounded bg-light h-100">
+                            <h5 class="text-info"><i class="fas fa-desktop"></i> Cliente Kiosco</h5>
+                            <ul class="list-unstyled mt-3">
+                                <li class="mb-2"><i class="fas fa-check text-info me-2"></i> <strong>Framework:</strong> .NET 8 (WPF)</li>
+                                <li class="mb-2"><i class="fas fa-check text-info me-2"></i> <strong>Navegador:</strong> WebView2 (Chromium)</li>
+                                <li class="mb-2"><i class="fas fa-check text-info me-2"></i> <strong>ORM:</strong> Dapper (Micro-ORM rápido)</li>
+                                <li class="mb-2"><i class="fas fa-check text-info me-2"></i> <strong>Logs:</strong> Serilog (Rolling File)</li>
+                                <li class="mb-2"><i class="fas fa-check text-info me-2"></i> <strong>Seguridad:</strong> Win32 API Hooks</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Arquitectura Visual (CSS Puro) -->
+        <section id="architecture-visual">
+            <div class="section-card">
+                <h2 class="mb-4"><i class="fas fa-project-diagram"></i> Mapa de Arquitectura</h2>
+                <p class="text-muted">Flujo de datos principal entre los componentes del sistema.</p>
+                
+                <div class="arch-diagram">
+                    <!-- Cliente -->
+                    <div class="arch-box client">
+                        <h4><i class="fas fa-laptop"></i> Cliente Kiosco</h4>
+                        <p class="small text-muted">WPF .NET 8</p>
+                        <hr>
+                        <ul class="list-unstyled small text-start">
+                            <li><i class="fas fa-lock text-danger"></i> Bloqueo de Teclado</li>
+                            <li><i class="fab fa-chrome text-primary"></i> Navegación Web</li>
+                            <li><i class="fas fa-camera text-secondary"></i> Captura Pantalla</li>
+                        </ul>
+                    </div>
+
+                    <!-- Conexión -->
+                    <div class="d-flex flex-column justify-content-center align-items-center px-3">
+                        <span class="badge bg-secondary mb-2">HTTPS (REST)</span>
+                        <i class="fas fa-exchange-alt fa-2x text-muted"></i>
+                        <span class="badge bg-warning text-dark mt-2">WSS (Socket.IO)</span>
+                    </div>
+
+                    <!-- Servidor -->
+                    <div class="arch-box server">
+                        <h4><i class="fas fa-server"></i> Servidor Backend</h4>
+                        <p class="small text-muted">Node.js + Express</p>
+                        <hr>
+                        <ul class="list-unstyled small text-start">
+                            <li><i class="fas fa-shield-alt text-success"></i> Autenticación API</li>
+                            <li><i class="fas fa-broadcast-tower text-warning"></i> Relay de WebSockets</li>
+                            <li><i class="fas fa-cogs text-secondary"></i> Lógica de Negocio</li>
+                        </ul>
+                    </div>
+
+                    <!-- Conexión DB -->
+                    <div class="d-flex flex-column justify-content-center align-items-center px-3">
+                        <i class="fas fa-database fa-2x text-muted mb-2"></i>
+                        <span class="badge bg-dark">SQL (MySQL Protocol)</span>
+                    </div>
+
+                    <!-- Base de Datos -->
+                    <div class="arch-box db">
+                        <h4><i class="fas fa-database"></i> Base de Datos</h4>
+                        <p class="small text-muted">MariaDB 10+</p>
+                        <hr>
+                        <ul class="list-unstyled small text-start">
+                            <li><i class="fas fa-users"></i> Usuarios y Roles</li>
+                            <li><i class="fas fa-history"></i> Logs de Auditoría</li>
+                            <li><i class="fas fa-list-alt"></i> Configuración Apps</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Diagramas Técnicos (Mermaid) -->
+        <section id="diagrams">
+            <div class="section-card">
+                <h2 class="mb-4"><i class="fas fa-code-branch"></i> Diagramas Técnicos Detallados</h2>
+                <div class="alert alert-info">
+                    <i class="fas fa-info-circle"></i> Estos diagramas se generan dinámicamente. Si no los ves, verifica tu conexión a internet para cargar la librería gráfica.
+                </div>
+
+                <!-- ERD -->
+                <h4 class="mt-4 text-primary">Modelo Entidad-Relación (Base de Datos)</h4>
+                <div class="mermaid">
+                    erDiagram
+                        USERS ||--o{ SESSIONS : "inicia"
+                        USERS ||--o{ USER_ROLES : "tiene"
+                        ROLES ||--o{ USER_ROLES : "asignado"
+                        APPS ||--o{ ROLE_APPS : "permitida en"
+                        ROLES ||--o{ ROLE_APPS : "define"
+                        
+                        USERS {
+                            int id PK
+                            string email
+                            string password_hash
+                            string full_name
+                            boolean is_active
+                        }
+                        
+                        SESSIONS {
+                            int id PK
+                            int user_id FK
+                            string token_hash
+                            datetime expires_at
+                        }
+
+                        APPS {
+                            int id PK
+                            string name
+                            string exe_path
+                            boolean is_active
+                        }
+
+                        APP_LAUNCH_AUDIT {
+                            int id PK
+                            int session_id FK
+                            boolean allowed
+                            string reason
+                        }
+
+                        SESSIONS ||--o{ APP_LAUNCH_AUDIT : "genera"
+                </div>
+
+                <!-- Sequence -->
+                <h4 class="mt-5 text-primary">Flujo de Autenticación y Monitoreo</h4>
+                <div class="mermaid">
+                    sequenceDiagram
+                        participant User as Usuario
+                        participant Kiosk as Kiosco UI
+                        participant API as API (Node.js)
+                        participant DB as MariaDB
+
+                        User->>Kiosk: Ingresa Credenciales
+                        Kiosk->>API: POST /auth/login
+                        API->>DB: SELECT * FROM users
+                        DB-->>API: Datos Usuario (Hash)
+                        API->>API: Validar Hash (Argon2)
+                        
+                        alt Credenciales Correctas
+                            API->>DB: Crear Sesión
+                            API-->>Kiosk: Token JWT/Session
+                            Kiosk->>API: Conectar Socket.IO (Token)
+                            API-->>Kiosk: Conexión Aceptada
+                        else Incorrectas
+                            API-->>Kiosk: 401 Unauthorized
+                        end
+                </div>
+            </div>
+        </section>
+
+        <footer class="text-center py-4 text-muted">
+            <p>&copy; 2026 BeTime Solutions. Generado automáticamente.</p>
+        </footer>
+
+    </div>
+
+    <!-- Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <!-- Mermaid CDN alternativo y manejo de errores -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/mermaid/10.6.1/mermaid.min.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            try {
+                mermaid.initialize({
+                    startOnLoad: true,
+                    theme: 'default',
+                    securityLevel: 'loose',
+                });
+            } catch (e) {
+                console.error("Error cargando Mermaid:", e);
+                document.querySelectorAll('.mermaid').forEach(el => {
+                    el.innerHTML = '<div class="alert alert-warning">No se pudo cargar el gráfico dinámico. Por favor revise su conexión a internet.</div>';
+                });
+            }
+        });
+    </script>
+</body>
+</html>

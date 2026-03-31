@@ -1,0 +1,17 @@
+<Window x:Class="BeLauncher.UI.BlackoutWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Blackout" Height="100" Width="100"
+        WindowStyle="None"
+        ResizeMode="NoResize"
+        ShowInTaskbar="False"
+        Topmost="False"
+        Background="#121212">
+    <Grid>
+        <TextBlock Text="BeLauncher Corporativo - Pantalla Bloqueada" 
+                   Foreground="Gray" 
+                   HorizontalAlignment="Center" 
+                   VerticalAlignment="Center" 
+                   FontSize="20"/>
+    </Grid>
+</Window>
